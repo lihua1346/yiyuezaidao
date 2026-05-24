@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>以乐载道 — 大学生传统文化认知与传承</title>
+<link href="https://fonts.font.im/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #0d1117;
+  --bg-card: rgba(22, 27, 34, 0.85);
+  --bg-card-hover: rgba(28, 34, 42, 0.92);
+  --gold: #c9a96e;
+  --gold-light: #dcc89a;
+  --gold-dark: #a6864b;
+  --gold-glow: rgba(201, 169, 110, 0.45);
+  --gold-soft: rgba(201, 169, 110, 0.15);
+  --text: #e6e0d4;
+  --text-secondary: #a9a59a;
+  --text-muted: #6e6a61;
+  --border: rgba(201, 169, 110, 0.18);
+  --border-light: rgba(201, 169, 110, 0.35);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --max-width: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, .serif {
+  font-family: 'Noto Serif SC', 'SimSun', 'STSong', serif;
+  font-weight: 700;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: var(--gold-light);
+  text-align: center;
+  margin-bottom: 0.4em;
+  letter-spacing: 0.06em;
+}
+.section-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 300;
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+  line-height: 1.8;
+}
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 5rem 0; }
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+}
+.nav.scrolled {
+  background: rgba(13, 17, 23, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 1px 0 var(--border);
+}
+.nav-logo {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px;
+  background: var(--gold); transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px; z-index: 1001;
+}
+.hamburger span {
+  width: 24px; height: 1.5px; background: var(--gold-light);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+  position: relative; text-align: center;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 35%, rgba(201,169,110,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(180,160,120,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(200,170,110,0.05) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0e13 0%, #0d1117 40%, #111820 100%);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(201,169,110,0.015) 2px, rgba(201,169,110,0.015) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(201,169,110,0.01) 2px, rgba(201,169,110,0.01) 4px);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; padding: 0 1.5rem; }
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5em;
+  animation: fadeInUp 1.2s ease forwards;
+  opacity: 0;
+}
+.hero .subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 0.6em;
+  animation: fadeInUp 1.2s 0.25s ease forwards;
+  opacity: 0;
+}
+.hero .guide {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  animation: fadeInUp 1.2s 0.45s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-arrow {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  animation: bounce 2s ease-in-out infinite; cursor: pointer; z-index: 1;
+}
+.scroll-arrow span {
+  display: block; width: 10px; height: 10px;
+  border-right: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold);
+  transform: rotate(45deg);
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(12px); }
+}
+
+
+/* ===== WORD CLOUD ===== */
+.wordcloud-section { padding: 4rem 0 2.5rem; }
+.wordcloud-section .container { max-width: 1000px; }
+.wordcloud-header {
+  text-align: center; margin-bottom: 2rem;
+}
+.wordcloud-header .cloud-icon { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.wordcloud-header h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.6rem; color: var(--gold-light);
+  letter-spacing: 0.1em; margin-bottom: 0.3rem;
+}
+.wordcloud-header .cloud-hint {
+  font-size: 0.82rem; color: var(--text-muted);
+}
+
+.wordcloud-container {
+  position: relative;
+  width: 540px; height: 540px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+.wordcloud-container::before {
+  content: '';
+  position: absolute; inset: -1px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(201,169,110,0.06) 0%, rgba(201,169,110,0.02) 50%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.wordcloud-container::after {
+  content: '';
+  position: absolute; inset: 30px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201,169,110,0.12);
+  pointer-events: none; z-index: 0;
+}
+.word-tag {
+  display: inline-block; cursor: pointer; user-select: none;
+  font-family: 'Noto Serif SC', serif;
+  color: var(--gold-light);
+  transition: color 0.2s, transform 0.2s, text-shadow 0.2s;
+  animation: floatWord var(--float-dur, 3s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  padding: 0.15rem 0.35rem; border-radius: 4px;
+}
+.word-tag:hover {
+  color: #f0d89c;
+  transform: scale(1.18);
+  text-shadow: 0 0 18px var(--gold-glow);
+}
+.word-tag:active { transform: scale(0.95); }
+.word-tag.flash {
+  color: #fff;
+  text-shadow: 0 0 24px rgba(201,169,110,0.9), 0 0 40px rgba(201,169,110,0.5);
+}
+
+@keyframes floatWord {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--float-dist, -4px)); }
+}
+
+/* ===== KNOWLEDGE POPUP ===== */
+.knowledge-popup {
+  position: fixed; z-index: 1500;
+  background: var(--bg-deep);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  max-width: 340px; min-width: 220px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.7), 0 0 32px var(--gold-glow);
+  opacity: 0; pointer-events: none;
+  transform: translateY(8px) scale(0.95);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.knowledge-popup.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+.knowledge-popup .kp-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.1rem; color: var(--gold-light);
+  margin-bottom: 0.55rem; letter-spacing: 0.05em;
+}
+.knowledge-popup .kp-body {
+  font-size: 0.85rem; color: var(--text-secondary);
+  line-height: 1.7;
+}
+.knowledge-popup .kp-close {
+  position: absolute; top: 6px; right: 10px;
+  background: none; border: none; color: var(--text-muted);
+  cursor: pointer; font-size: 1.1rem; line-height: 1;
+  transition: color 0.2s;
+}
+.knowledge-popup .kp-close:hover { color: var(--gold-light); }
+
+/* ===== GUESS GAME ===== */
+.game-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem; max-width: 660px;
+  margin: 0 auto; text-align: center;
+}
+.btn-play {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 1rem 2.8rem;
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  color: var(--gold-light);
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem; letter-spacing: 0.08em;
+  cursor: pointer; transition: all var(--transition);
+}
+.btn-play:hover:not(:disabled) { background: rgba(201,169,110,0.12); box-shadow: 0 0 30px var(--gold-soft); }
+.btn-play:active:not(:disabled) { transform: scale(0.96); }
+.btn-play.playing {
+  border-color: var(--gold-glow); box-shadow: 0 0 30px var(--gold-glow);
+  animation: glowPulse 1.8s ease-in-out infinite; pointer-events: none;
+}
+.game-checks {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem;
+  margin: 1.8rem 0 1.2rem;
+  opacity: 0; max-height: 0; overflow: hidden;
+  transition: opacity 0.5s, max-height 0.5s;
+}
+.game-checks.visible { opacity: 1; max-height: 300px; }
+.game-check-label {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--border-light); border-radius: 8px;
+  cursor: pointer; user-select: none;
+  font-size: 0.92rem; color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.game-check-label:hover { background: rgba(201,169,110,0.08); border-color: var(--gold); }
+.game-check-label:has(input:checked) {
+  background: var(--gold-soft); border-color: var(--gold); color: var(--text);
+}
+.game-check-label input { display: none; }
+.btn-submit-game {
+  padding: 0.7rem 2.5rem;
+  background: transparent; border: 1.5px solid var(--gold);
+  border-radius: 8px; color: var(--gold-light);
+  font-family: 'Noto Serif SC', serif; font-size: 1rem;
+  letter-spacing: 0.06em; cursor: pointer;
+  transition: all var(--transition);
+  opacity: 0; max-height: 0; overflow: hidden;
+  display: inline-block;
+}
+.btn-submit-game.visible { opacity: 1; max-height: 60px; }
+.btn-submit-game:hover { background: rgba(201,169,110,0.12); box-shadow: 0 0 18px var(--gold-soft); }
+.game-actions { text-align: center; margin-top: 1rem; }
+.btn-retry {
+  padding: 0.4rem 1.2rem;
+  background: transparent; border: 1px solid var(--text-muted);
+  border-radius: 20px; color: var(--text-muted);
+  font-size: 0.82rem; letter-spacing: 0.04em;
+  cursor: pointer; transition: all var(--transition);
+  opacity: 0; max-height: 0; overflow: hidden;
+  display: inline-block;
+}
+.btn-retry.visible { opacity: 1; max-height: 40px; }
+.btn-retry:hover { border-color: var(--gold); color: var(--gold-light); }
+.game-answer-reveal {
+  text-align: center; padding: 0.6rem 1rem; margin-top: 0.5rem;
+  font-size: 0.95rem; letter-spacing: 0.04em;
+  animation: fadeInUp 0.4s ease;
+}
+
+/* ===== COLLECTION GRID ===== */
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+.instrument-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+.instrument-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-light);
+}
+.instrument-card.playing {
+  border-color: var(--gold);
+  box-shadow: 0 0 28px var(--gold-glow), 0 0 60px rgba(201,169,110,0.18);
+  animation: glowPulse 1.8s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 28px var(--gold-glow), 0 0 60px rgba(201,169,110,0.18); }
+  50% { box-shadow: 0 0 40px rgba(201,169,110,0.6), 0 0 80px rgba(201,169,110,0.28); }
+}
+.instrument-card .img-area {
+  height: 200px; display: flex; align-items: center; justify-content: center;
+  font-size: 2.8rem; position: relative; overflow: hidden;
+}
+.instrument-card .img-area::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(201,169,110,0.06) 0%, transparent 70%);
+  z-index: 1; pointer-events: none;
+}
+.inst-img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.5s;
+  position: absolute; inset: 0; z-index: 1;
+}
+.img-fallback {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 2.8rem; z-index: 0; pointer-events: none;
+}
+
+.img-area.bianzhong { background: linear-gradient(135deg, #2a1f14, #3d2b18, #2a1f14); }
+.img-area.guqin     { background: linear-gradient(135deg, #1a1f1c, #242e26, #1a1f1c); }
+.img-area.pipa      { background: linear-gradient(135deg, #201a16, #2e221a, #201a16); }
+.img-area.erhu      { background: linear-gradient(135deg, #1c1818, #292020, #1c1818); }
+.img-area.guzheng   { background: linear-gradient(135deg, #1a1a1e, #24242e, #1a1a1e); }
+.img-area.dizi      { background: linear-gradient(135deg, #1a201a, #222e22, #1a201a); }
+.instrument-card .info { padding: 1.2rem 1.4rem; }
+.instrument-card .info .name-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.instrument-card .info h3 { font-size: 1.1rem; color: var(--gold-light); letter-spacing: 0.05em; }
+.instrument-card .info p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+.instrument-card .listen-count { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.8rem; }
+
+/* playing sound wave */
+.sound-wave { display: none; align-items: flex-end; gap: 2px; height: 18px; }
+.instrument-card.playing .sound-wave { display: flex; }
+.sound-wave .bar {
+  width: 3px; background: var(--gold);
+  border-radius: 2px;
+  animation: waveAnim 0.6s ease-in-out infinite alternate;
+}
+.sound-wave .bar:nth-child(1) { height: 8px; animation-delay: 0s; }
+.sound-wave .bar:nth-child(2) { height: 14px; animation-delay: 0.12s; }
+.sound-wave .bar:nth-child(3) { height: 10px; animation-delay: 0.24s; }
+.sound-wave .bar:nth-child(4) { height: 16px; animation-delay: 0.36s; }
+@keyframes waveAnim { to { transform: scaleY(0.35); } }
+
+/* ===== CLASSIC PLAYER ===== */
+.classic-player {
+  margin-top: 0.9rem; padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+.classic-track {
+  font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.4rem;
+  letter-spacing: 0.03em;
+}
+.classic-controls {
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.btn-classic-play {
+  width: 38px; height: 38px; min-width: 38px;
+  border-radius: 50%; border: 1.5px solid var(--gold);
+  background: transparent; color: var(--gold-light);
+  font-size: 0.85rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition); position: relative;
+}
+.btn-classic-play:hover { background: var(--gold-soft); box-shadow: 0 0 14px var(--gold-soft); }
+.btn-classic-play.playing {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 18px var(--gold-glow);
+  animation: classicPulse 1.4s ease-in-out infinite;
+}
+@keyframes classicPulse {
+  0%, 100% { box-shadow: 0 0 12px var(--gold-glow); }
+  50% { box-shadow: 0 0 28px var(--gold-glow), 0 0 50px rgba(201,169,110,0.25); }
+}
+.classic-progress {
+  flex: 1; height: 2px; background: var(--border);
+  border-radius: 1px; overflow: hidden;
+}
+.classic-progress-fill {
+  height: 100%; width: 0%; background: var(--gold);
+  border-radius: 1px; transition: width 0.1s linear;
+}
+.classic-hint {
+  font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem;
+  opacity: 0.7;
+}
+.btn-classic-play .pause-icon { display: none; }
+.btn-classic-play.playing .play-icon { display: none; }
+.btn-classic-play.playing .pause-icon { display: inline; }
+
+/* ===== SURVEY ===== */
+.survey-toggle {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  cursor: pointer; user-select: none; padding: 0.6rem 0;
+  transition: color var(--transition);
+}
+.survey-toggle:hover { color: var(--gold-light); }
+.survey-toggle .arrow {
+  display: inline-block; transition: transform 0.4s;
+  font-size: 0.85rem; color: var(--gold);
+}
+.survey-toggle.open .arrow { transform: rotate(180deg); }
+.survey-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.survey-body.open { max-height: 4000px; }
+.survey-counter {
+  text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem;
+}
+.survey-counter strong { color: var(--gold-light); font-family: 'Noto Serif SC', serif; }
+.survey-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.2rem;
+  margin-bottom: 1.5rem;
+  max-width: 720px; margin-left: auto; margin-right: auto;
+  transition: border-color var(--transition);
+}
+.survey-card:hover { border-color: var(--border-light); }
+.survey-card .q-num {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.survey-card .q-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.1rem; color: var(--text);
+  margin-bottom: 1.2rem; letter-spacing: 0.04em;
+}
+.survey-card .q-type { font-size: 0.78rem; color: var(--gold); margin-left: 0.5rem; font-weight: 400; }
+
+/* Radio / Checkbox */
+.option-group { display: flex; flex-direction: column; gap: 0.65rem; }
+.option-group label {
+  display: flex; align-items: center; gap: 0.65rem; cursor: pointer;
+  padding: 0.6rem 0.9rem; border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background var(--transition), border-color var(--transition);
+  font-size: 0.92rem; color: var(--text-secondary);
+}
+.option-group label:hover { background: rgba(201,169,110,0.06); }
+
+.option-group input[type="radio"],
+.option-group input[type="checkbox"] { display: none; }
+
+.custom-radio, .custom-check {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1.5px solid var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color var(--transition), background var(--transition);
+  flex-shrink: 0;
+}
+.custom-check { border-radius: 4px; }
+.custom-radio::after, .custom-check::after {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold); opacity: 0; transition: opacity var(--transition);
+}
+.custom-check::after { border-radius: 2px; width: 10px; height: 6px;
+  border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+  background: transparent; border-radius: 0;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.option-group input:checked + .custom-radio,
+.option-group input:checked + .custom-check { border-color: var(--gold); }
+.option-group input:checked + .custom-radio::after,
+.option-group input:checked + .custom-check::after { opacity: 1; }
+.option-group label:has(input:checked) {
+  background: var(--gold-soft); border-color: var(--border-light); color: var(--text);
+}
+
+/* Star Rating */
+.star-rating { display: flex; gap: 0.4rem; font-size: 2rem; }
+.star-rating .star {
+  cursor: pointer; color: var(--text-muted);
+  transition: color 0.15s, transform 0.15s;
+  user-select: none;
+}
+.star-rating .star:hover { transform: scale(1.15); }
+.star-rating .star.active { color: var(--gold); }
+.star-rating .star:hover ~ .star { color: var(--text-muted); }
+.rating-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; }
+.survey-textarea {
+  width: 100%; padding: 0.8rem 1rem;
+  background: rgba(13,17,23,0.6);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text); font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.9rem; line-height: 1.6; resize: vertical;
+  transition: border-color var(--transition);
+}
+.survey-textarea:focus { outline: none; border-color: var(--gold); }
+.survey-textarea::placeholder { color: var(--text-muted); }
+
+/* Submit */
+.submit-wrapper { text-align: center; margin-top: 2.5rem; }
+.btn-submit {
+  padding: 0.85rem 3.5rem;
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
+  color: var(--gold-light);
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+.btn-submit:hover { background: rgba(201,169,110,0.12); box-shadow: 0 0 24px var(--gold-soft); }
+.btn-submit:active { transform: scale(0.97); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: auto; }
+.modal-card {
+  background: var(--bg-deep);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.5rem;
+  max-width: 480px; width: 90%;
+  text-align: center;
+  box-shadow: 0 0 60px var(--gold-glow);
+  transform: translateY(20px);
+  transition: transform 0.4s;
+}
+.modal-overlay.show .modal-card { transform: translateY(0); }
+.modal-card .modal-icon { font-size: 3rem; margin-bottom: 1rem; }
+.modal-card h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.5rem; color: var(--gold-light); margin-bottom: 1rem;
+  letter-spacing: 0.06em;
+}
+.modal-card .quote {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1rem; color: var(--text-secondary);
+  margin: 1.2rem 0 1.8rem; line-height: 1.8;
+  padding: 1rem; border-left: 2px solid var(--gold);
+  background: var(--gold-soft); border-radius: 0 8px 8px 0;
+}
+.btn-close {
+  padding: 0.6rem 2rem;
+  background: transparent; border: 1px solid var(--text-muted);
+  border-radius: 6px; color: var(--text-secondary);
+  cursor: pointer; transition: all var(--transition);
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.btn-close:hover { border-color: var(--gold); color: var(--gold-light); }
+
+/* ===== VISIT GUIDE ===== */
+.guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+.guide-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  transition: border-color var(--transition);
+}
+.guide-card:hover { border-color: var(--border-light); }
+.guide-card .icon { font-size: 2.6rem; margin-bottom: 0.8rem; }
+.guide-card h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.1rem; color: var(--gold-light); margin-bottom: 0.8rem;
+  letter-spacing: 0.04em;
+}
+.guide-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.8; }
+
+/* ===== FOOTER ===== */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 1.5rem; text-align: center;
+}
+.footer .footer-logo {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.3rem; color: var(--gold-light); letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+.footer .footer-desc { font-size: 0.85rem; color: var(--text-muted); }
+.footer .footer-info { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .collection-grid { grid-template-columns: repeat(2, 1fr); }
+  .guide-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.mobile-open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(13,17,23,0.95); backdrop-filter: blur(18px);
+    padding: 1rem 2rem 1.8rem; gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .collection-grid, .guide-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2rem; }
+  section { padding: 3.5rem 0; }
+  .survey-card { padding: 1.5rem 1.2rem; }
+  .star-rating { font-size: 1.6rem; }
+  .wordcloud-container { width: 310px; height: 310px; }
+  .knowledge-popup { max-width: 280px; left: 50% !important; transform: translate(-50%, 8px) scale(0.95); }
+  .knowledge-popup.show { transform: translate(-50%, 0) scale(1); }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav-logo">以乐载道</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">首页</a></li>
+    <li><a href="#wordcloud">乐海拾珠</a></li>
+    <li><a href="#collection">馆藏精品</a></li>
+    <li><a href="#game">听音辨器</a></li>
+	    <li><a href="#survey">文化调研</a></li>
+    <li><a href="#guide">参观指南</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1>以乐载道，聆听千年</h1>
+    <p class="subtitle">当年轻的手敲响千年编钟，礼乐文明的回响便跨越了时空</p>
+    <p class="guide">一场关于传统音乐与青年认知的对话</p>
+  </div>
+  <div class="scroll-arrow" onclick="document.getElementById('wordcloud').scrollIntoView({behavior:'smooth'})">
+    <span></span><span></span><span></span>
+  </div>
+</section>
+
+<!-- ===== WORD CLOUD ===== -->
+<section id="wordcloud" class="wordcloud-section">
+  <div class="container">
+    <div class="wordcloud-header">
+      <div class="cloud-icon">☁️</div>
+      <h2>乐海拾珠</h2>
+      <p class="cloud-hint">点击词语，探索传统音乐文化的浩瀚海洋</p>
+    </div>
+    <div class="wordcloud-container" id="wordcloudContainer">
+      <!-- Words injected by JS -->
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== COLLECTION ===== -->
+<section id="collection">
+  <div class="container">
+    <h2 class="section-title">馆藏精品</h2>
+    <p class="section-subtitle">点击任意乐器，聆听它的声音。<br>调查显示，仅不到 <strong style="color:var(--gold-light)">15%</strong> 的大学生曾亲耳听过编钟的声音。</p>
+    <div class="collection-grid" id="collectionGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== GUESS GAME ===== -->
+<section id="game">
+  <div class="container">
+    <h2 class="section-title">听音辨器</h2>
+    <p class="section-subtitle">聆听一段旋律，猜猜里面藏了哪几件乐器？猜对有神秘奖励哦！</p>
+    <div class="game-card">
+      <button class="btn-play" id="btnPlay" onclick="startGame()">▶ 播放旋律</button>
+      <div class="game-checks" id="gameChecks">
+        <label class="game-check-label"><input type="checkbox" value="编钟" onchange="onGameCheck()">编钟</label>
+        <label class="game-check-label"><input type="checkbox" value="古琴" onchange="onGameCheck()">古琴</label>
+        <label class="game-check-label"><input type="checkbox" value="琵琶" onchange="onGameCheck()">琵琶</label>
+        <label class="game-check-label"><input type="checkbox" value="二胡" onchange="onGameCheck()">二胡</label>
+        <label class="game-check-label"><input type="checkbox" value="古筝" onchange="onGameCheck()">古筝</label>
+        <label class="game-check-label"><input type="checkbox" value="笛子" onchange="onGameCheck()">笛子</label>
+      </div>
+      <div class="game-answer-reveal" id="gameAnswerReveal" style="display:none;"></div>
+      <div class="game-actions">
+        <button class="btn-submit-game" id="btnSubmitGame" onclick="submitGameAnswer()">提交答案</button>
+        <button class="btn-retry" id="btnRetry" onclick="resetGame()">换一组旋律</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SURVEY ===== -->
+<section id="survey">
+  <div class="container">
+    <h2 class="section-title survey-toggle" id="surveyToggle" onclick="toggleSurvey()">
+      文化调研 <span class="arrow">▼</span>
+    </h2>
+    <p class="section-subtitle">你的声音，让传承更有方向。本调研旨在了解大学生对传统音乐文化的认知现状。</p>
+    <div class="survey-body" id="surveyBody">
+
+    <form id="surveyForm" autocomplete="off">
+      <!-- Q1 -->
+      <div class="survey-card">
+        <div class="q-num">01</div>
+        <div class="q-title">在此之前，你是否听过编钟或古琴的声音？<span class="q-type">单选</span></div>
+        <div class="option-group" data-name="q1">
+          <label><input type="radio" name="q1" value="几乎没有"><span class="custom-radio"></span>几乎没有</label>
+          <label><input type="radio" name="q1" value="只在视频里听过"><span class="custom-radio"></span>只在视频里听过</label>
+          <label><input type="radio" name="q1" value="现场听过"><span class="custom-radio"></span>现场听过</label>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="survey-card">
+        <div class="q-num">02</div>
+        <div class="q-title">你能说出下列哪些中国传统乐器？<span class="q-type">多选</span></div>
+        <div class="option-group" data-name="q2">
+          <label><input type="checkbox" name="q2" value="古琴"><span class="custom-check"></span>古琴</label>
+          <label><input type="checkbox" name="q2" value="琵琶"><span class="custom-check"></span>琵琶</label>
+          <label><input type="checkbox" name="q2" value="笙"><span class="custom-check"></span>笙</label>
+          <label><input type="checkbox" name="q2" value="二胡"><span class="custom-check"></span>二胡</label>
+          <label><input type="checkbox" name="q2" value="阮"><span class="custom-check"></span>阮</label>
+          <label><input type="checkbox" name="q2" value="编钟"><span class="custom-check"></span>编钟</label>
+          <label><input type="checkbox" name="q2" value="古筝"><span class="custom-check"></span>古筝</label>
+          <label><input type="checkbox" name="q2" value="笛子"><span class="custom-check"></span>笛子</label>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="survey-card">
+        <div class="q-num">03</div>
+        <div class="q-title">你主要通过什么渠道了解传统音乐文化？<span class="q-type">单选</span></div>
+        <div class="option-group" data-name="q3">
+          <label><input type="radio" name="q3" value="课堂学习"><span class="custom-radio"></span>课堂学习</label>
+          <label><input type="radio" name="q3" value="网络视频"><span class="custom-radio"></span>网络视频</label>
+          <label><input type="radio" name="q3" value="家庭熏陶"><span class="custom-radio"></span>家庭熏陶</label>
+          <label><input type="radio" name="q3" value="博物馆展览"><span class="custom-radio"></span>博物馆展览</label>
+          <label><input type="radio" name="q3" value="很少接触"><span class="custom-radio"></span>很少接触</label>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="survey-card">
+        <div class="q-num">04</div>
+        <div class="q-title">你认为传统音乐文化在年轻人中传承最大的障碍是？<span class="q-type">多选</span></div>
+        <div class="option-group" data-name="q4">
+          <label><input type="checkbox" name="q4" value="接触机会少"><span class="custom-check"></span>接触机会少</label>
+          <label><input type="checkbox" name="q4" value="内容不够吸引人"><span class="custom-check"></span>内容不够吸引人</label>
+          <label><input type="checkbox" name="q4" value="缺乏现代传播方式"><span class="custom-check"></span>缺乏现代传播方式</label>
+          <label><input type="checkbox" name="q4" value="课业压力大无暇关注"><span class="custom-check"></span>课业压力大无暇关注</label>
+          <label><input type="checkbox" name="q4" value="觉得与自己的生活无关"><span class="custom-check"></span>觉得与自己的生活无关</label>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="survey-card">
+        <div class="q-num">05</div>
+        <div class="q-title">浏览完以上展品后，你是否更愿意主动了解传统音乐文化？<span class="q-type">量表 1-5</span></div>
+        <div class="star-rating" data-name="q5">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+        <div class="rating-label">请点击星星打分（1 = 不太愿意，5 = 非常愿意）</div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="survey-card">
+        <div class="q-num">06</div>
+        <div class="q-title">如果学校开设传统音乐文化选修课，你的态度是？<span class="q-type">单选</span></div>
+        <div class="option-group" data-name="q6">
+          <label><input type="radio" name="q6" value="非常愿意选"><span class="custom-radio"></span>非常愿意选</label>
+          <label><input type="radio" name="q6" value="看情况"><span class="custom-radio"></span>看情况</label>
+          <label><input type="radio" name="q6" value="不太感兴趣"><span class="custom-radio"></span>不太感兴趣</label>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="survey-card">
+        <div class="q-num">07</div>
+        <div class="q-title">你对传统文化传承有什么建议？<span class="q-type">选填</span></div>
+        <textarea name="q7" rows="3" class="survey-textarea" placeholder="畅所欲言，留下你的想法……"></textarea>
+      </div>
+
+      <div class="submit-wrapper">
+        <button type="submit" class="btn-submit">提交问卷</button>
+      </div>
+    </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT GUIDE ===== -->
+<section id="guide">
+  <div class="container">
+    <h2 class="section-title">参观指南</h2>
+    <p class="section-subtitle">欢迎莅临大连世界音乐博物馆</p>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <div class="icon">🕐</div>
+        <h3>开放时间</h3>
+        <p>周二至周日 9:00 – 17:00<br>16:30 停止入馆<br>周一闭馆（法定节假日除外）</p>
+      </div>
+      <div class="guide-card">
+        <div class="icon">📍</div>
+        <h3>交通路线</h3>
+        <p>大连市中山区港湾街 1 号<br>地铁 2 号线会议中心站 D 口<br>公交 16/22/23 路至港湾广场站</p>
+      </div>
+      <div class="guide-card">
+        <div class="icon">🎫</div>
+        <h3>票务信息</h3>
+        <p>常设展免费参观<br>特展票价以当期公告为准<br>持学生证享半价优惠</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-logo">以乐载道</div>
+  <p class="footer-desc">大学生传统文化认知与传承项目</p>
+  <p class="footer-info">© 2026 以乐载道项目组 · 内容素材来自大连世界音乐博物馆 · contact@yiyuezaidao.cn</p>
+</footer>
+
+<!-- ===== THANK YOU MODAL ===== -->
+<div class="modal-overlay" id="thankModal">
+  <div class="modal-card">
+    <div class="modal-icon">🎵</div>
+    <h2>感谢你的参与</h2>
+    <p style="color:var(--text-secondary);margin-bottom:0.5rem;">你的声音，让传承更有方向。</p>
+    <div class="quote">"乐者，天地之和也。"<br><span style="font-size:0.85rem;color:var(--text-muted)">——《礼记·乐记》</span></div>
+    <button class="btn-close" onclick="closeModal()">关闭</button>
+  </div>
+</div>
+
+<!-- ===== GAME RESULT MODAL ===== -->
+<div class="modal-overlay" id="gameResultModal">
+  <div class="modal-card">
+    <div class="modal-icon" id="gameResultIcon">🎵</div>
+    <h2 id="gameResultTitle"></h2>
+    <p style="color:var(--text-secondary);margin-bottom:0.5rem;" id="gameResultMsg"></p>
+    <div class="quote" id="gameResultExtra" style="display:none;"></div>
+    <button class="btn-close" onclick="closeGameModal()">关闭</button>
+  </div>
+</div>
+
+<!-- ===== KNOWLEDGE POPUP ===== -->
+<div class="knowledge-popup" id="knowledgePopup">
+  <button class="kp-close" onclick="hideKnowledgePopup()">&times;</button>
+  <div class="kp-title" id="kpTitle"></div>
+  <div class="kp-body" id="kpBody"></div>
+</div>
+
+<script>
+/* ===== INSTRUMENTS DATA ===== */
+const IMG_BASE = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+const instruments = [
+  { id: 'bianzhong', name: '编钟', emoji: '🔔', desc: '青铜时代的礼乐重器，曾侯乙编钟被誉为"世界第八大奇迹"，一钟双音，跨越五个八度。', imgClass: 'bianzhong', imgUrl: IMG_BASE + 'Bianzhong.jpg?width=640', classicTrack: '楚商' },
+  { id: 'guqin', name: '古琴', emoji: '🎋', desc: '中国最古老的弹拨乐器之一，位列"琴棋书画"之首，以清微淡远的音色承载三千年文人精神。', imgClass: 'guqin', imgUrl: IMG_BASE + 'Guqin12345.jpg?width=640', classicTrack: '高山流水' },
+  { id: 'pipa', name: '琵琶', emoji: '🪕', desc: '"大珠小珠落玉盘"，源自丝绸之路的梨形弹拨乐器，文武曲兼备，表现力极为丰富。', imgClass: 'pipa', imgUrl: IMG_BASE + 'Pipa.JPG?width=640', classicTrack: '十面埋伏' },
+  { id: 'erhu', name: '二胡', emoji: '🎻', desc: '两根弦上的中国灵魂，始于唐代奚琴，音色接近人声，如泣如诉，直抵人心。', imgClass: 'erhu', imgUrl: IMG_BASE + 'Erhu_musical_instrument.jpg?width=640', classicTrack: '二泉映月' },
+  { id: 'guzheng', name: '古筝', emoji: '🎶', desc: '战国秦汉时期流行于秦地的弦乐器，二十一弦上流淌着高山流水的千年余韵。', imgClass: 'guzheng', imgUrl: IMG_BASE + 'Guzheng_01.jpg?width=640', classicTrack: '渔舟唱晚' },
+  { id: 'dizi', name: '笛子', emoji: '🎵', desc: '中国最具代表性的吹奏乐器之一，距今约九千年历史的贾湖骨笛是其远古先声。', imgClass: 'dizi', imgUrl: IMG_BASE + 'Diffenent_sizes_of_Dizi.jpg?width=640', classicTrack: '姑苏行' }
+];
+
+/* ===== STATE ===== */
+let audioCtx = null;
+let currentSources = [];
+let currentCard = null;
+const STORAGE_LISTEN = 'yiyuezaidao_listen_counts';
+const STORAGE_SURVEY = 'yiyuezaidao_survey_submissions';
+
+function getListenCounts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_LISTEN)) || {}; }
+  catch { return {}; }
+}
+function incrementListen(id) {
+  const counts = getListenCounts();
+  counts[id] = (counts[id] || 0) + 1;
+  localStorage.setItem(STORAGE_LISTEN, JSON.stringify(counts));
+  return counts[id];
+}
+function getSurveyCount() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_SURVEY)) || []; }
+  catch { return []; }
+}
+
+/* ===== BUILD COLLECTION ===== */
+function buildCollection() {
+  const grid = document.getElementById('collectionGrid');
+  const counts = getListenCounts();
+  grid.innerHTML = instruments.map(inst => `
+    <div class="instrument-card" data-id="${inst.id}" onclick="togglePlay(this, '${inst.id}')">
+      <div class="img-area ${inst.imgClass}">
+        <img src="${inst.imgUrl}" alt="${inst.name}" class="inst-img" onerror="this.style.display='none'" onload="this.style.opacity='1'" loading="lazy">
+        <span class="img-fallback">${inst.emoji}</span>
+      </div>
+      <div class="info">
+        <div class="name-row">
+          <h3>${inst.name}</h3>
+          <div class="sound-wave">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+        </div>
+        <p>${inst.desc}</p>
+        <div class="listen-count">已有 <strong>${counts[inst.id] || 0}</strong> 人聆听过这件乐器</div>
+        <div class="classic-player" onclick="event.stopPropagation()">
+          <div class="classic-track">🎵《${inst.classicTrack}》</div>
+          <div class="classic-controls">
+            <button class="btn-classic-play" id="btnClassic-${inst.id}" onclick="event.stopPropagation();toggleClassicPlay('${inst.id}')"><span class="play-icon">▶</span><span class="pause-icon">⏸</span></button>
+            <div class="classic-progress"><div class="classic-progress-fill" id="classicProgress-${inst.id}"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ===== AUDIO CONTEXT ===== */
+function getAudioContext() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function stopAllAudio() {
+  currentSources.forEach(s => { try { s.stop(); } catch(e) {} });
+  currentSources = [];
+  if (currentCard) { currentCard.classList.remove('playing'); currentCard = null; }
+}
+
+/* ===== WEB AUDIO SYNTHS ===== */
+function synthBianzhong() {
+  const ctx = getAudioContext(), now = ctx.currentTime, dur = 5;
+  const master = ctx.createGain();
+  master.connect(ctx.destination);
+  master.gain.setValueAtTime(0.25, now);
+  master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  [523, 1046, 1568].forEach(function(f) {
+    var osc = ctx.createOscillator();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(f, now);
+    osc.connect(master); osc.start(now); osc.stop(now + dur);
+    currentSources.push(osc);
+  });
+  return dur;
+}
+
+function synthGuqin() {
+  const ctx = getAudioContext(), now = ctx.currentTime, dur = 5;
+  const master = ctx.createGain();
+  master.connect(ctx.destination);
+  master.gain.setValueAtTime(0.28, now);
+  master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  ['sine', 'triangle'].forEach(function(type) {
+    var osc = ctx.createOscillator();
+    osc.type = type; osc.frequency.setValueAtTime(196, now);
+    osc.frequency.linearRampToValueAtTime(190, now + 0.8);
+    osc.connect(master); osc.start(now); osc.stop(now + dur);
+    currentSources.push(osc);
+  });
+  return dur;
+}
+
+function synthPipa() {
+  const ctx = getAudioContext(), now = ctx.currentTime, dur = 5;
+  const master = ctx.createGain();
+  master.connect(ctx.destination);
+  master.gain.setValueAtTime(0.35, now);
+  master.gain.setValueAtTime(0.28, now + 0.04);
+  master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  var osc = ctx.createOscillator();
+  osc.type = 'triangle'; osc.frequency.setValueAtTime(440, now);
+  osc.connect(master); osc.start(now); osc.stop(now + dur);
+  currentSources.push(osc);
+  var buf = ctx.createBuffer(1, ctx.sampleRate * 0.06, ctx.sampleRate);
+  var data = buf.getChannelData(0);
+  for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+  var noise = ctx.createBufferSource(); noise.buffer = buf;
+  var ng = ctx.createGain();
+  ng.gain.setValueAtTime(0.2, now);
+  ng.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+  noise.connect(ng); ng.connect(ctx.destination);
+  noise.start(now); noise.stop(now + 0.06);
+  currentSources.push(noise);
+  return dur;
+}
+
+function synthErhu() {
+  const ctx = getAudioContext(), now = ctx.currentTime, dur = 5;
+  var osc = ctx.createOscillator(); osc.type = 'sawtooth';
+  var lfo = ctx.createOscillator(); lfo.frequency.setValueAtTime(5, now);
+  var lfoGain = ctx.createGain(); lfoGain.gain.setValueAtTime(6, now);
+  lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+  osc.frequency.setValueAtTime(330, now);
+  var gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.18, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + dur);
+  lfo.start(now); lfo.stop(now + dur);
+  currentSources.push(osc, lfo);
+  return dur;
+}
+
+function synthGuzheng() {
+  const ctx = getAudioContext(), now = ctx.currentTime;
+  const notes = [440, 554, 659, 784, 880], interval = 0.85, noteDur = 2.2;
+  notes.forEach(function(freq, i) {
+    var osc = ctx.createOscillator(); osc.type = 'sine';
+    var gn = ctx.createGain();
+    gn.gain.setValueAtTime(0, now);
+    gn.gain.setValueAtTime(0.22, now + i * interval);
+    gn.gain.exponentialRampToValueAtTime(0.001, now + i * interval + noteDur);
+    osc.frequency.setValueAtTime(freq, now + i * interval);
+    osc.connect(gn); gn.connect(ctx.destination);
+    osc.start(now + i * interval); osc.stop(now + i * interval + noteDur);
+    currentSources.push(osc);
+  });
+  return notes.length * interval + noteDur;
+}
+
+function synthDizi() {
+  const ctx = getAudioContext(), now = ctx.currentTime, dur = 5;
+  var osc = ctx.createOscillator(); osc.type = 'sine';
+  osc.frequency.setValueAtTime(587, now);
+  var lfo = ctx.createOscillator(); lfo.frequency.setValueAtTime(6.5, now);
+  var lfoGain = ctx.createGain(); lfoGain.gain.setValueAtTime(5, now);
+  lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+  var gain = ctx.createGain();
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.28, now + 0.15);
+  gain.gain.setValueAtTime(0.28, now + 0.4);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + dur);
+  lfo.start(now); lfo.stop(now + dur);
+  currentSources.push(osc, lfo);
+  var buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+  var data = buf.getChannelData(0);
+  for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.025;
+  var noise = ctx.createBufferSource(); noise.buffer = buf;
+  var ng = ctx.createGain();
+  ng.gain.setValueAtTime(0.05, now);
+  ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  noise.connect(ng); ng.connect(ctx.destination);
+  noise.start(now); noise.stop(now + dur);
+  currentSources.push(noise);
+  return dur;
+}
+
+const synthMap = {
+  bianzhong: synthBianzhong, guqin: synthGuqin, pipa: synthPipa,
+  erhu: synthErhu, guzheng: synthGuzheng, dizi: synthDizi
+};
+
+/* ===== PLAYBACK CONTROL ===== */
+function playInstrumentById(id) {
+  const card = document.querySelector('.instrument-card[data-id="' + id + '"]');
+  if (card) togglePlay(card, id);
+}
+
+function togglePlay(card, id) {
+  const isPlaying = card.classList.contains('playing');
+  stopAllAudio();
+  if (isPlaying) return;
+  const synth = synthMap[id];
+  if (!synth) return;
+  const duration = synth();
+  card.classList.add('playing');
+  currentCard = card;
+  updateListenCount(card, id);
+  setTimeout(function() {
+    if (card.classList.contains('playing') && currentCard === card) {
+      card.classList.remove('playing');
+      currentCard = null;
+      currentSources = [];
+    }
+  }, duration * 1000 + 100);
+}
+
+function updateListenCount(card, id) {
+  const newCount = incrementListen(id);
+  const countEl = card.querySelector('.listen-count strong');
+  if (countEl) countEl.textContent = newCount;
+}
+
+/* ===== CLASSIC MELODY PLAYER ===== */
+var classicState = { activeId: null, sources: [], masterGain: null, startTime: 0, totalDur: 0, paused: false, pauseElapsed: 0, animId: null };
+
+var classicNote = function(ctx, freq, start, dur, type, vol, harmonics, noiseVol, vibratoHz, vibratoDepth) {
+  var master = ctx.createGain();
+  master.gain.setValueAtTime(0, start);
+  master.gain.linearRampToValueAtTime(vol || 0.15, start + 0.01);
+  master.connect(ctx.destination);
+  classicState.sources.push(master);
+  function addOsc(f, v, t) {
+    var o = ctx.createOscillator(); o.type = t || 'sine';
+    if (vibratoHz) { var lfo = ctx.createOscillator(); lfo.frequency.setValueAtTime(vibratoHz, start); var lg = ctx.createGain(); lg.gain.setValueAtTime(vibratoDepth || 3, start); lfo.connect(lg); lg.connect(o.frequency); lfo.start(start); lfo.stop(start + dur); classicState.sources.push(lfo); }
+    o.frequency.setValueAtTime(f, start); var g = ctx.createGain(); g.gain.setValueAtTime(v || 1, start); o.connect(g); g.connect(master); o.start(start); o.stop(start + dur); classicState.sources.push(o);
+  }
+  addOsc(freq, 1, type);
+  if (harmonics) { for (var h = 0; h < harmonics.length; h++) { addOsc(freq * harmonics[h].mult, harmonics[h].vol, 'sine'); } }
+  if (noiseVol) { var buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate); var d = buf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * noiseVol; var ns = ctx.createBufferSource(); ns.buffer = buf; var ng = ctx.createGain(); ng.gain.setValueAtTime(noiseVol, start); ns.connect(ng); ng.connect(master); ns.start(start); ns.stop(start + dur); classicState.sources.push(ns); }
+  return master;
+};
+
+function classicMelody(id, ctx, start) {
+  var notes, noteLen, gap, type, vol, harmonics, noiseVol, vibHz, vibDep;
+  // freqs from melody definition below
+  if (id === 'bianzhong') {
+    var f = [523,587,659,784,880,784,659,587,523,587,659,587,523,440,523,587,659,784,880,784,659,587,523]; var fs = f.concat(f); // 2x
+    noteLen = 0.45; gap = 0.08; type = 'sine'; vol = 0.13;
+    harmonics = [{mult:2,vol:0.55},{mult:4,vol:0.25}]; vibHz = 5; vibDep = 2;
+    notes = fs;
+  } else if (id === 'guqin') {
+    var f = [196,220,262,294,330,392,440,523,587,659,587,523,440,392,330,294,262,220,196];
+    noteLen = 1.2; gap = 0.06; type = 'triangle'; vol = 0.12;
+    harmonics = [{mult:2,vol:0.3},{mult:3,vol:0.15}];
+    notes = f;
+  } else if (id === 'pipa') {
+    var fFast = [330,392,440,523,587,659,587,523];
+    var fNorm = [440,392,330,294,262,220,196,165,165,196,220,262,294,330,392,440,523,587,659,587,523,440,392,330,294,262,220,196,165,165,196,220,262,330,392,440];
+    type = 'sawtooth'; vol = 0.18; noiseVol = 0.02;
+    var all = []; var t = start;
+    fFast.forEach(function(ff) { classicNote(ctx, ff, t, 0.2, type, vol, null, noiseVol); t += 0.22; });
+    fNorm.forEach(function(ff) { classicNote(ctx, ff, t, 0.3, type, vol, null, noiseVol); t += 0.34; });
+    return t - start;
+  } else if (id === 'erhu') {
+    var f = [440,392,330,294,262,220,196,165,147,165,196,220,262,330,392,440];
+    var f2 = f.concat([392,330,294,262,220,196,165,147,165,196,220,262,294,330,392,440]);
+    noteLen = 0.7; gap = 0.06; type = 'sawtooth'; vol = 0.1;
+    harmonics = [{mult:2,vol:0.4},{mult:3,vol:0.2}]; vibHz = 6; vibDep = 8;
+    notes = f2;
+  } else if (id === 'guzheng') {
+    type = 'triangle'; vol = 0.14; noiseVol = 0.01;
+    var glis = [294,330,392,440,523,587,659,784,880]; var tg = start;
+    glis.forEach(function(ff) { classicNote(ctx, ff, tg, 0.35, 'sine', 0.16); tg += 0.06; });
+    var fBody = [294,330,392,440,587,659,587,440,392,330,294,330,392,440,392,330,294,294,330,392,440,587,659,587,440,392,330,294,330,392,440,392,330,294];
+    fBody.forEach(function(ff) { classicNote(ctx, ff, tg, 0.55, type, vol, null, noiseVol); tg += 0.62; });
+    return tg - start;
+  } else if (id === 'dizi') {
+    var f = [659,587,523,440,392,330,294,262,294,330,392,440,523,587,659,587,523,440];
+    var fs = f.concat([392,330,294,262,294,330,392,440,523,587,659,587,523,440,392,330,294,262]);
+    noteLen = 0.5; gap = 0.05; type = 'sine'; vol = 0.12;
+    harmonics = [{mult:2,vol:0.3}]; noiseVol = 0.015; vibHz = 4; vibDep = 5;
+    notes = fs;
+  }
+
+  if (notes) {
+    var t = start;
+    notes.forEach(function(ff) {
+      classicNote(ctx, ff, t, noteLen, type, vol, harmonics, noiseVol, vibHz, vibDep);
+      t += noteLen + gap;
+    });
+    return t - start;
+  }
+  return 0;
+}
+
+function stopClassic() {
+  classicState.sources.forEach(function(s) { try { s.stop(); } catch(e) {} });
+  classicState.sources = [];
+  if (classicState.animId) { cancelAnimationFrame(classicState.animId); classicState.animId = null; }
+  if (classicState.activeId) {
+    var btn = document.getElementById('btnClassic-' + classicState.activeId);
+    if (btn) btn.classList.remove('playing');
+    var prog = document.getElementById('classicProgress-' + classicState.activeId);
+    if (prog) prog.style.width = '0%';
+  }
+  classicState.activeId = null; classicState.paused = false; classicState.pauseElapsed = 0;
+}
+
+function updateClassicProgress() {
+  if (!classicState.activeId || classicState.paused) return;
+  var elapsed = (getAudioContext().currentTime - classicState.startTime + classicState.pauseElapsed);
+  var pct = Math.min(100, (elapsed / classicState.totalDur) * 100);
+  var prog = document.getElementById('classicProgress-' + classicState.activeId);
+  if (prog) prog.style.width = pct + '%';
+  if (pct < 100) { classicState.animId = requestAnimationFrame(updateClassicProgress); }
+  else { stopClassic(); }
+}
+
+function toggleClassicPlay(id) {
+  if (classicState.activeId === id && !classicState.paused) {
+    // Pause
+    classicState.paused = true;
+    classicState.pauseElapsed += getAudioContext().currentTime - classicState.startTime;
+    if (classicState.masterGain) { classicState.masterGain.gain.setValueAtTime(0, getAudioContext().currentTime); }
+    if (classicState.animId) { cancelAnimationFrame(classicState.animId); classicState.animId = null; }
+    var btn = document.getElementById('btnClassic-' + id);
+    if (btn) btn.classList.remove('playing');
+    return;
+  }
+
+  if (classicState.activeId === id && classicState.paused) {
+    // Resume
+    classicState.paused = false;
+    var ctx = getAudioContext();
+    classicState.startTime = ctx.currentTime;
+    var remain = classicState.totalDur - classicState.pauseElapsed;
+    if (classicState.masterGain) { classicState.masterGain.gain.setValueAtTime(1, ctx.currentTime); }
+    var btn = document.getElementById('btnClassic-' + id);
+    if (btn) btn.classList.add('playing');
+    updateClassicProgress();
+    setTimeout(function() { if (classicState.activeId === id && !classicState.paused) stopClassic(); }, remain * 1000 + 200);
+    return;
+  }
+
+  // New play
+  stopClassic();
+  var ctx = getAudioContext();
+  var now = ctx.currentTime + 0.05;
+  classicState.activeId = id;
+  classicState.paused = false;
+  classicState.pauseElapsed = 0;
+  classicState.startTime = now;
+  classicState.masterGain = ctx.createGain();
+  classicState.masterGain.gain.setValueAtTime(1, now);
+  classicState.masterGain.connect(ctx.destination);
+  classicState.sources.push(classicState.masterGain);
+
+  var dur = classicMelody(id, ctx, now);
+  classicState.totalDur = dur;
+
+  var btn = document.getElementById('btnClassic-' + id);
+  if (btn) btn.classList.add('playing');
+  updateClassicProgress();
+  setTimeout(function() { if (classicState.activeId === id && !classicState.paused) stopClassic(); }, dur * 1000 + 300);
+}
+
+/* ===== SURVEY ===== */
+function updateSurveyCount() {
+  const el = document.getElementById('surveyCount');
+  if (el) el.textContent = getSurveyCount().length;
+}
+
+function toggleSurvey() {
+  var body = document.getElementById('surveyBody');
+  var toggle = document.getElementById('surveyToggle');
+  var isOpen = body.classList.contains('open');
+  if (isOpen) {
+    body.classList.remove('open');
+    toggle.classList.remove('open');
+  } else {
+    body.classList.add('open');
+    toggle.classList.add('open');
+  }
+}
+
+// Star rating
+document.querySelectorAll('.star-rating').forEach(group => {
+  const stars = group.querySelectorAll('.star');
+  let selectedValue = 0;
+  stars.forEach(star => {
+    star.addEventListener('click', () => {
+      selectedValue = parseInt(star.dataset.value);
+      stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.value) <= selectedValue));
+    });
+    star.addEventListener('mouseenter', () => {
+      const val = parseInt(star.dataset.value);
+      stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.value) <= val));
+    });
+    star.addEventListener('mouseleave', () => {
+      stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.value) <= selectedValue));
+    });
+  });
+});
+
+// Form submit
+document.getElementById('surveyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const data = {};
+
+  // Q1
+  const q1 = this.querySelector('input[name="q1"]:checked');
+  if (!q1) { alert('请完成第 1 题'); return; }
+  data.q1 = q1.value;
+
+  // Q2
+  const q2 = this.querySelectorAll('input[name="q2"]:checked');
+  if (q2.length === 0) { alert('请完成第 2 题'); return; }
+  data.q2 = Array.from(q2).map(cb => cb.value);
+
+  // Q3
+  const q3 = this.querySelector('input[name="q3"]:checked');
+  if (!q3) { alert('请完成第 3 题'); return; }
+  data.q3 = q3.value;
+
+  // Q4
+  const q4 = this.querySelectorAll('input[name="q4"]:checked');
+  if (q4.length === 0) { alert('请完成第 4 题'); return; }
+  data.q4 = Array.from(q4).map(cb => cb.value);
+
+  // Q5 - star rating
+  const q5Card = this.querySelector('[data-name="q5"]');
+  const activeStars = q5Card.querySelectorAll('.star.active');
+  if (activeStars.length === 0) { alert('请完成第 5 题（点击星星打分）'); return; }
+  data.q5 = activeStars.length;
+
+  // Q6
+  const q6 = this.querySelector('input[name="q6"]:checked');
+  if (!q6) { alert('请完成第 6 题'); return; }
+  data.q6 = q6.value;
+
+  // Save
+  data.timestamp = new Date().toISOString();
+  const submissions = getSurveyCount();
+  submissions.push(data);
+  localStorage.setItem(STORAGE_SURVEY, JSON.stringify(submissions));
+
+  // Show modal & reset
+  updateSurveyCount();
+  document.getElementById('thankModal').classList.add('show');
+  this.reset();
+  document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+});
+
+function closeModal() {
+  document.getElementById('thankModal').classList.remove('show');
+}
+document.getElementById('thankModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+/* ===== GUESS GAME ===== */
+var gameState = { selected: [], playing: false, answered: false, locked: false };
+var gameCtx = null;
+var gameSources = [];
+
+function getGameCtx() {
+  if (!gameCtx) gameCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (gameCtx.state === 'suspended') gameCtx.resume();
+  return gameCtx;
+}
+
+function stopGameAudio() {
+  gameSources.forEach(function(s) { try { s.stop(); } catch(e) {} });
+  gameSources = [];
+}
+
+function playGameNote(ctx, freq, start, dur, type, vol, slideTo) {
+  var osc = ctx.createOscillator();
+  osc.type = type || 'sine';
+  if (slideTo) {
+    osc.frequency.setValueAtTime(freq, start);
+    osc.frequency.linearRampToValueAtTime(slideTo, start + dur * 0.3);
+  } else {
+    osc.frequency.setValueAtTime(freq, start);
+  }
+  var gn = ctx.createGain();
+  gn.gain.setValueAtTime(0, start);
+  gn.gain.linearRampToValueAtTime(vol || 0.18, start + 0.015);
+  gn.gain.setValueAtTime(vol || 0.18, start + dur * 0.6);
+  gn.gain.exponentialRampToValueAtTime(0.001, start + dur);
+  osc.connect(gn); gn.connect(ctx.destination);
+  osc.start(start); osc.stop(start + dur);
+  gameSources.push(osc);
+}
+
+function melodyBianzhong(ctx, start) {
+  var notes = [523, 587, 659, 587, 523, 587, 659, 784];
+  var nl = 0.4, gap = 0.08, t = start;
+  notes.forEach(function(f) { playGameNote(ctx, f, t, nl, 'sine', 0.16); t += nl + gap; });
+  return t;
+}
+function melodyGuqin(ctx, start) {
+  var notes = [196, 220, 262, 294, 262, 220, 196];
+  var nl = 0.7, gap = 0.05, t = start;
+  notes.forEach(function(f) {
+    playGameNote(ctx, f, t, nl, 'triangle', 0.14, f - 4);
+    playGameNote(ctx, f, t, nl, 'sine', 0.08);
+    t += nl + gap;
+  });
+  return t;
+}
+function melodyPipa(ctx, start) {
+  var notes = [330, 392, 440, 523, 440, 392, 330];
+  var nl = 0.32, gap = 0.06, t = start;
+  notes.forEach(function(f) {
+    playGameNote(ctx, f, t, nl, 'triangle', 0.25);
+    t += nl + gap;
+  });
+  var buf = ctx.createBuffer(1, ctx.sampleRate * 0.04, ctx.sampleRate);
+  var d = buf.getChannelData(0);
+  for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.3;
+  var noise = ctx.createBufferSource(); noise.buffer = buf;
+  var ng = ctx.createGain();
+  ng.gain.setValueAtTime(0.1, start);
+  ng.gain.exponentialRampToValueAtTime(0.001, start + 0.04);
+  noise.connect(ng); ng.connect(ctx.destination);
+  noise.start(start); noise.stop(start + 0.04);
+  gameSources.push(noise);
+  return t;
+}
+function melodyErhu(ctx, start) {
+  var notes = [440, 392, 330, 294, 330, 392, 440];
+  var nl = 0.5, gap = 0.08, t = start;
+  notes.forEach(function(f) {
+    var osc = ctx.createOscillator(); osc.type = 'sawtooth';
+    var lfo = ctx.createOscillator(); lfo.frequency.setValueAtTime(5.5, t);
+    var lfoG = ctx.createGain(); lfoG.gain.setValueAtTime(4, t);
+    lfo.connect(lfoG); lfoG.connect(osc.frequency);
+    osc.frequency.setValueAtTime(f, t);
+    var gn = ctx.createGain();
+    gn.gain.setValueAtTime(0, t);
+    gn.gain.linearRampToValueAtTime(0.13, t + 0.03);
+    gn.gain.setValueAtTime(0.13, t + nl * 0.6);
+    gn.gain.exponentialRampToValueAtTime(0.001, t + nl);
+    osc.connect(gn); gn.connect(ctx.destination);
+    osc.start(t); osc.stop(t + nl);
+    lfo.start(t); lfo.stop(t + nl);
+    gameSources.push(osc, lfo);
+    t += nl + gap;
+  });
+  return t;
+}
+function melodyGuzheng(ctx, start) {
+  var notes = [262, 294, 330, 392, 440, 523, 587, 659];
+  var interval = 0.09, noteDur = 0.6, t = start;
+  notes.forEach(function(f) {
+    playGameNote(ctx, f, t, noteDur, 'sine', 0.15);
+    t += interval;
+  });
+  t = start + notes.length * interval;
+  var notesR = [659, 587, 523, 440, 392, 330];
+  notesR.forEach(function(f) {
+    playGameNote(ctx, f, t, 0.4, 'sine', 0.12);
+    t += 0.08;
+  });
+  return t + 0.5;
+}
+function melodyDizi(ctx, start) {
+  var notes = [659, 587, 523, 440, 392, 440, 523, 587, 659];
+  var nl = 0.35, gap = 0.06, t = start;
+  notes.forEach(function(f) {
+    var osc = ctx.createOscillator(); osc.type = 'sine';
+    var lfo = ctx.createOscillator(); lfo.frequency.setValueAtTime(6.5, t);
+    var lfoG = ctx.createGain(); lfoG.gain.setValueAtTime(3.5, t);
+    lfo.connect(lfoG); lfoG.connect(osc.frequency);
+    osc.frequency.setValueAtTime(f, t);
+    var gn = ctx.createGain();
+    gn.gain.setValueAtTime(0, t);
+    gn.gain.linearRampToValueAtTime(0.16, t + 0.04);
+    gn.gain.setValueAtTime(0.16, t + nl * 0.5);
+    gn.gain.exponentialRampToValueAtTime(0.001, t + nl);
+    osc.connect(gn); gn.connect(ctx.destination);
+    osc.start(t); osc.stop(t + nl);
+    lfo.start(t); lfo.stop(t + nl);
+    gameSources.push(osc, lfo);
+    t += nl + gap;
+  });
+  return t;
+}
+
+var melodyMap = {
+  bianzhong: { fn: melodyBianzhong, name: '编钟' },
+  guqin: { fn: melodyGuqin, name: '古琴' },
+  pipa: { fn: melodyPipa, name: '琵琶' },
+  erhu: { fn: melodyErhu, name: '二胡' },
+  guzheng: { fn: melodyGuzheng, name: '古筝' },
+  dizi: { fn: melodyDizi, name: '笛子' }
+};
+
+function shufflePick(arr, n) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a.slice(0, n);
+}
+
+function startGame() {
+  if (gameState.playing) return;
+  stopGameAudio();
+  var btn = document.getElementById('btnPlay');
+  var replaying = gameState.locked;
+
+  if (!replaying) {
+    var allIds = Object.keys(melodyMap);
+    gameState.selected = shufflePick(allIds, 3);
+    gameState.answered = false;
+    gameState.locked = false;
+    document.getElementById('gameChecks').classList.remove('visible');
+    document.getElementById('btnSubmitGame').classList.remove('visible');
+    document.getElementById('btnRetry').classList.remove('visible');
+    var checks = document.querySelectorAll('#gameChecks input[type=checkbox]');
+    checks.forEach(function(cb) { cb.checked = false; cb.disabled = false; });
+    document.getElementById('gameAnswerReveal').style.display = 'none';
+  }
+
+  gameState.playing = true;
+  btn.textContent = '⏸ 播放中...';
+  btn.classList.add('playing');
+  btn.disabled = true;
+
+  var ctx = getGameCtx();
+  var now = ctx.currentTime + 0.1;
+  var t = now;
+  gameState.selected.forEach(function(id, i) {
+    t = melodyMap[id].fn(ctx, t);
+    if (i < 2) t += 0.35;
+  });
+  var totalDur = t - now + 0.3;
+
+  setTimeout(function() {
+    btn.textContent = replaying ? '▶ 再听一次' : '▶ 播放旋律';
+    btn.classList.remove('playing');
+    btn.disabled = false;
+    gameState.playing = false;
+    if (!replaying) {
+      gameState.answered = false;
+      document.getElementById('gameChecks').classList.add('visible');
+      document.getElementById('btnSubmitGame').classList.add('visible');
+      document.getElementById('btnRetry').classList.add('visible');
+    }
+  }, totalDur * 1000);
+}
+
+function onGameCheck() {
+  if (gameState.answered) return;
+  var checks = document.querySelectorAll('#gameChecks input[type=checkbox]:checked');
+  document.getElementById('btnSubmitGame').textContent = '提交答案 (' + checks.length + '/3)';
+}
+
+function submitGameAnswer() {
+  if (gameState.answered || gameState.playing) return;
+  var allChecks = document.querySelectorAll('#gameChecks input[type=checkbox]');
+  var checked = document.querySelectorAll('#gameChecks input[type=checkbox]:checked');
+  var userPicked = [];
+  checked.forEach(function(cb) { userPicked.push(cb.value); });
+  if (userPicked.length === 0) { alert('请先勾选你认为出现在旋律中的乐器'); return; }
+
+  gameState.answered = true;
+  var correctNames = gameState.selected.map(function(id) { return melodyMap[id].name; }).sort();
+  var userSorted = userPicked.slice().sort();
+  var perfect = correctNames.length === userSorted.length && correctNames.every(function(v, i) { return v === userSorted[i]; });
+
+  var icon = document.getElementById('gameResultIcon');
+  var title = document.getElementById('gameResultTitle');
+  var msg = document.getElementById('gameResultMsg');
+  var extra = document.getElementById('gameResultExtra');
+  var answerStr = correctNames.join('、');
+
+  if (perfect) {
+    icon.textContent = '🎉';
+    title.textContent = '恭喜你！耳朵真灵！';
+    msg.textContent = '你完全听出了所有乐器！';
+    extra.style.display = 'block';
+    extra.innerHTML = '🎵 购票优惠码：<strong style="color:var(--gold-light);font-size:1.1rem;">CMNH2024</strong><br><span style="font-size:0.8rem;color:var(--text-muted)">凭此码可享8折优惠</span>';
+  } else {
+    icon.textContent = '🎶';
+    title.textContent = '没全对，但别灰心！';
+    msg.textContent = '点击下方"再听一次"重播同一段旋律，看看你漏掉了什么。';
+    extra.style.display = 'block';
+    extra.innerHTML = '<span style="color:var(--text-muted)">正确答案：</span><strong style="color:var(--gold-light);font-size:1.1rem;">' + answerStr + '</strong>';
+
+    // Lock checkboxes, hide submit, show answer
+    allChecks.forEach(function(cb) { cb.disabled = true; });
+    document.getElementById('btnSubmitGame').classList.remove('visible');
+    document.getElementById('gameAnswerReveal').innerHTML = '<span style="color:var(--text-muted)">正确答案：</span><strong style="color:var(--gold-light)">' + answerStr + '</strong>';
+    document.getElementById('gameAnswerReveal').style.display = 'block';
+    gameState.locked = true;
+    document.getElementById('btnPlay').textContent = '▶ 再听一次';
+  }
+  document.getElementById('gameResultModal').classList.add('show');
+}
+
+function closeGameModal() {
+  document.getElementById('gameResultModal').classList.remove('show');
+}
+document.getElementById('gameResultModal').addEventListener('click', function(e) {
+  if (e.target === this) closeGameModal();
+});
+
+function resetGame() {
+  stopGameAudio();
+  gameState = { selected: [], playing: false, answered: false, locked: false };
+  document.getElementById('btnPlay').textContent = '▶ 播放旋律';
+  document.getElementById('btnPlay').classList.remove('playing');
+  document.getElementById('btnPlay').disabled = false;
+  document.getElementById('gameChecks').classList.remove('visible');
+  document.getElementById('btnSubmitGame').classList.remove('visible');
+  document.getElementById('btnRetry').classList.remove('visible');
+  document.getElementById('gameAnswerReveal').style.display = 'none';
+  var checks = document.querySelectorAll('#gameChecks input[type=checkbox]');
+  checks.forEach(function(cb) { cb.checked = false; cb.disabled = false; });
+}
+
+/* ===== NAVIGATION ===== */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('mobile-open');
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('mobile-open');
+  });
+});
+
+/* ===== WORD CLOUD DATA ===== */
+const wordCloudData = [
+  { word: '编钟', type: 'instrument', id: 'bianzhong' },
+  { word: '古琴', type: 'instrument', id: 'guqin' },
+  { word: '琵琶', type: 'instrument', id: 'pipa' },
+  { word: '二胡', type: 'instrument', id: 'erhu' },
+  { word: '古筝', type: 'instrument', id: 'guzheng' },
+  { word: '笛子', type: 'instrument', id: 'dizi' },
+  { word: '笙', type: 'knowledge', title: '笙', body: '中国最古老的簧片吹奏乐器之一，早在商代甲骨文中已有记载，音色明亮和润，"吹笙鼓簧"是周代宴乐的常见场景。' },
+  { word: '箫', type: 'knowledge', title: '箫', body: '竖吹竹管乐器，音色低沉悠远、清幽淡雅，"箫声咽"、"玉箫声断"，自古便是文人寄托幽思的载体。' },
+  { word: '箜篌', type: 'knowledge', title: '箜篌', body: '古代弹拨弦乐器，分卧箜篌与竖箜篌两种。竖箜篌自西域经丝绸之路传入，是竖琴的远祖之一，敦煌壁画中多见其身影。' },
+  { word: '阮', type: 'knowledge', title: '阮', body: '始于秦汉的弹拨乐器，因魏晋名士阮咸善弹此器而得名。圆形音箱、四弦，是当代阮族乐器（中阮、大阮）的前身。' },
+  { word: '埙', type: 'knowledge', title: '埙', body: '中国最古老的吹奏乐器之一，以陶土烧制而成，距今约七千年历史。音色苍凉古朴，有"大地之音"之称，河姆渡遗址曾出土单孔陶埙。' },
+  { word: '瑟', type: 'knowledge', title: '瑟', body: '中国古代最重要的弦乐器之一，通常为二十五弦。"琴瑟和鸣"比喻夫妻和谐，《诗经》有云："我有嘉宾，鼓瑟吹笙。"' },
+  { word: '筑', type: 'knowledge', title: '筑', body: '战国至秦汉时期流行的击弦乐器，以竹尺击弦发声。荆轲刺秦前，高渐离击筑而歌，留下"风萧萧兮易水寒"的千古绝唱。' },
+  { word: '礼乐', type: 'knowledge', title: '礼乐', body: '礼乐制度是周代治国安邦的核心体系，"礼"以别异，"乐"以和同。孔子曰："兴于诗，立于礼，成于乐。"用音乐教化人心，以礼仪规范行为。' },
+  { word: '宫商角徵羽', type: 'knowledge', title: '宫商角徵羽', body: '中国五声音阶的名称，对应西方音乐中的 do、re、mi、sol、la，是中国传统音乐的旋律基础。五音又与五行、五脏相通，为中医五音疗法之源。' },
+  { word: '丝路', type: 'knowledge', title: '丝绸之路', body: '丝绸之路不仅是商贸之路，更是音乐文化交流的大动脉。琵琶、胡笳、箜篌、筚篥等乐器皆沿此路传入中原，深刻改变了中国音乐的面貌。' },
+  { word: '雅乐', type: 'knowledge', title: '雅乐', body: '中国古代宫廷祭祀与朝会所用的正统音乐，以钟磬鼓瑟为主奏乐器，讲究中正平和、庄严肃穆。《乐记》曰："大乐与天地同和，大礼与天地同节。"' },
+  { word: '八音', type: 'knowledge', title: '八音', body: '中国古代乐器分类法，按制作材料分为：金（钟）、石（磬）、土（埙）、革（鼓）、丝（琴）、木（柷）、匏（笙）、竹（箫）八类，是世界上最早的乐器分类体系之一。' },
+  { word: '曾侯乙', type: 'knowledge', title: '曾侯乙', body: '战国时期曾国国君，其墓葬出土的65件编钟铸造精美、音律准确，总音域跨越五个八度，证明了中国先秦时期高度发达的冶金与音乐文明。' },
+  { word: '高山流水', type: 'knowledge', title: '高山流水', body: '伯牙鼓琴，钟子期听之。方鼓琴而志在高山，钟子期曰："善哉乎鼓琴，巍巍乎若泰山。"志在流水，曰："善哉乎鼓琴，洋洋乎若江河。"后以"高山流水"比喻知音难觅。' },
+  { word: '霓裳羽衣', type: 'knowledge', title: '霓裳羽衣曲', body: '唐代大曲中的法曲精品，传为唐玄宗所作，描绘仙境中的仙女舞姿，杨贵妃曾以此曲起舞。白居易赞曰："千歌万舞不可数，就中最爱霓裳舞。"' },
+  { word: '十面埋伏', type: 'knowledge', title: '十面埋伏', body: '琵琶大套武曲，以公元前202年垓下之战为题材，运用扫弦、绞弦、并弦等琵琶技法，生动描绘金戈铁马、十面埋伏的壮烈战争场面。' },
+  { word: '春江花月夜', type: 'knowledge', title: '春江花月夜', body: '原名《夕阳箫鼓》，后取意唐代张若虚同名长诗，旋律优美流畅，以江南丝竹的细腻笔触，描绘春江月夜的静谧与诗意。' },
+  { word: '汉乐府', type: 'knowledge', title: '汉乐府', body: '汉代设立的音乐机构，负责采集民间歌谣、创作和整理乐曲。"感于哀乐，缘事而发"，乐府诗对后世诗歌与音乐的发展影响极为深远。' },
+  { word: '工尺谱', type: 'knowledge', title: '工尺谱', body: '中国传统记谱法，以"合四一上尺工凡六五乙"等字符表示音高，自唐代沿用至民国。昆曲、京剧等传统戏曲至今仍以工尺谱口传心授。' },
+  { word: '昆曲', type: 'knowledge', title: '昆曲', body: '起源于元末明初的昆山腔，唱腔婉转细腻、一字三叹，被誉为"百戏之祖"。2001年被联合国教科文组织列为"人类口述与非物质遗产代表作"。' },
+  { word: '霓裳', type: 'knowledge', title: '霓裳', body: '"霓裳"指以云霓为衣裳，源自屈原《楚辞》中的仙境想象。唐代《霓裳羽衣曲》取此意境，将道教仙乐与西域音乐熔于一炉，代表了盛唐音乐的巅峰成就。' },
+  { word: '胡笳', type: 'knowledge', title: '胡笳', body: '汉代流行于塞北西域的吹奏乐器。东汉才女蔡文姬被掳至匈奴十二年，以胡笳之音谱写《胡笳十八拍》，诉说她悲苦的身世与对故土的深切思念。' },
+  { word: '阳关三叠', type: 'knowledge', title: '阳关三叠', body: '根据唐代诗人王维《送元二使安西》谱写的古琴曲。"劝君更尽一杯酒，西出阳关无故人"，同一旋律叠唱三次，层层递进，将离愁别绪推向高潮。' },
+  { word: '梅花三弄', type: 'knowledge', title: '梅花三弄', body: '古琴名曲，相传为东晋桓伊所作笛曲，后改编为琴曲。以三段清越的泛音描摹梅花凌霜傲雪的高洁之姿，被誉为"琴中神品"，是中国文人气节的音乐写照。' }
+];
+
+/* ===== BUILD WORD CLOUD ===== */
+const STORAGE_WORD_CLICKS = 'yiyuezaidao_word_clicks';
+function getWordClicks() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_WORD_CLICKS)) || {}; }
+  catch { return {}; }
+}
+function incrementWordClick(word) {
+  var clicks = getWordClicks();
+  clicks[word] = (clicks[word] || 0) + 1;
+  localStorage.setItem(STORAGE_WORD_CLICKS, JSON.stringify(clicks));
+  return clicks[word];
+}
+
+function rectsOverlap(x1, y1, w1, h1, x2, y2, w2, h2) {
+  return !(x1 + w1 + 6 < x2 || x2 + w2 + 6 < x1 || y1 + h1 + 6 < y2 || y2 + h2 + 6 < y1);
+}
+function isInCircle(x, y, w, h, cx, cy, r) {
+  var margin = 4;
+  var corners = [[x-margin,y-margin],[x+w+margin,y-margin],[x-margin,y+h+margin],[x+w+margin,y+h+margin]];
+  for (var i = 0; i < 4; i++) {
+    var dx = corners[i][0] - cx, dy = corners[i][1] - cy;
+    if (Math.sqrt(dx*dx + dy*dy) > r) return false;
+  }
+  return true;
+}
+
+function buildWordCloud() {
+  var container = document.getElementById('wordcloudContainer');
+  if (!container) return;
+  var clicks = getWordClicks();
+
+  var cw = container.offsetWidth || 540;
+  var ch = container.offsetHeight || 540;
+  var cx = cw / 2, cy = ch / 2, cr = cx - 8;
+  var pxPerRem = 16;
+
+  var words = wordCloudData.map(function(item) {
+    var c = clicks[item.word] || 0;
+    var size, opacity;
+    if (c > 0) {
+      size = Math.min(0.9 + c * 0.22, 2.5);
+      opacity = Math.min(0.5 + c * 0.1, 1);
+    } else {
+      size = 0.8 + Math.random() * 0.4;
+      opacity = 0.4 + Math.random() * 0.35;
+    }
+    return { word: item.word, type: item.type, id: item.id || '', size: size, opacity: opacity, clicks: c };
+  });
+
+  words.sort(function(a, b) { return b.size - a.size; });
+
+  var placed = [];
+  var spiralA = 4, spiralB = 3.5;
+  var maxIter = 3000;
+
+  words.forEach(function(w) {
+    var fontSizePx = w.size * pxPerRem;
+    var ww = w.word.length * fontSizePx * 0.72;
+    var wh = fontSizePx * 1.35;
+    var found = false;
+
+    for (var iter = 0; iter < maxIter && !found; iter++) {
+      var angle = iter * 0.13;
+      var radius = spiralA + spiralB * angle / (2 * Math.PI);
+      if (radius > cr - Math.max(ww, wh) / 2) break;
+
+      var tx = cx + radius * Math.cos(angle) - ww / 2;
+      var ty = cy + radius * Math.sin(angle) - wh / 2;
+
+      if (!isInCircle(tx, ty, ww, wh, cx, cy, cr)) continue;
+
+      var collision = false;
+      for (var p = 0; p < placed.length; p++) {
+        if (rectsOverlap(tx, ty, ww, wh, placed[p].x, placed[p].y, placed[p].w, placed[p].h)) {
+          collision = true; break;
+        }
+      }
+      if (!collision) {
+        found = true;
+        placed.push({ x: tx, y: ty, w: ww, h: wh });
+        w.px = tx; w.py = ty;
+      }
+    }
+
+    if (!found) {
+      for (var fa = 0; fa < 360 && !found; fa += 8) {
+        var rad = fa * Math.PI / 180;
+        for (var fr = cr * 0.3; fr < cr - Math.max(ww, wh) / 2; fr += 6) {
+          var tx = cx + fr * Math.cos(rad) - ww / 2;
+          var ty = cy + fr * Math.sin(rad) - wh / 2;
+          if (!isInCircle(tx, ty, ww, wh, cx, cy, cr)) continue;
+          var collision = false;
+          for (var p = 0; p < placed.length; p++) {
+            if (rectsOverlap(tx, ty, ww, wh, placed[p].x, placed[p].y, placed[p].w, placed[p].h)) {
+              collision = true; break;
+            }
+          }
+          if (!collision) {
+            found = true;
+            placed.push({ x: tx, y: ty, w: ww, h: wh });
+            w.px = tx; w.py = ty;
+            break;
+          }
+        }
+        if (found) break;
+      }
+    }
+
+    if (!found) {
+      var fa = Math.random() * 2 * Math.PI;
+      var fr2 = cr * (0.5 + Math.random() * 0.45);
+      w.px = Math.max(4, Math.min(cw - ww - 4, cx + fr2 * Math.cos(fa) - ww / 2));
+      w.py = Math.max(4, Math.min(ch - wh - 4, cy + fr2 * Math.sin(fa) - wh / 2));
+      placed.push({ x: w.px, y: w.py, w: ww, h: wh });
+    }
+  });
+
+  container.style.position = 'relative';
+  container.innerHTML = words.map(function(w) {
+    var floatDist = -(3 + Math.random() * 5);
+    var floatDur = (2.5 + Math.random() * 2.5).toFixed(1);
+    var floatDelay = (Math.random() * 3).toFixed(1);
+    return '<span class="word-tag" data-word="' + w.word + '" data-type="' + w.type + '" data-id="' + (w.id || '') + '" style="position:absolute;left:' + w.px.toFixed(1) + 'px;top:' + w.py.toFixed(1) + 'px;font-size:' + w.size.toFixed(2) + 'rem;opacity:' + w.opacity.toFixed(2) + ';--float-dist:' + floatDist + 'px;--float-dur:' + floatDur + 's;--float-delay:' + floatDelay + 's;white-space:nowrap" onclick="handleWordClick(this, event)">' + w.word + '</span>';
+  }).join('');
+}
+
+/* ===== WORD CLOUD CLICK ===== */
+function handleWordClick(el, event) {
+  event.stopPropagation();
+  var type = el.dataset.type;
+  var word = el.dataset.word;
+  var id = el.dataset.id;
+  el.classList.add('flash');
+  setTimeout(function() { el.classList.remove('flash'); }, 400);
+  incrementWordClick(word);
+  buildWordCloud();
+  if (type === 'instrument' && id) {
+    hideKnowledgePopup();
+    var card = document.querySelector('.instrument-card[data-id="' + id + '"]');
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function() { playInstrumentById(id); }, 500);
+    }
+  } else {
+    var entry = wordCloudData.find(function(w) { return w.word === word; });
+    if (entry && entry.body) {
+      showKnowledgePopup(entry.title || entry.word, entry.body, event);
+    }
+  }
+}
+
+/* ===== KNOWLEDGE POPUP ===== */
+var popupTimeout = null;
+function showKnowledgePopup(title, body, event) {
+  var popup = document.getElementById('knowledgePopup');
+  document.getElementById('kpTitle').textContent = title;
+  document.getElementById('kpBody').textContent = body;
+  var x = event.clientX, y = event.clientY, vw = window.innerWidth;
+  var left = Math.min(x, vw - 360);
+  if (left < 10) left = 10;
+  popup.style.left = left + 'px';
+  popup.style.top = (y - 20) + 'px';
+  popup.classList.add('show');
+  clearTimeout(popupTimeout);
+}
+function hideKnowledgePopup() {
+  document.getElementById('knowledgePopup').classList.remove('show');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.knowledge-popup') && !e.target.closest('.word-tag')) {
+    hideKnowledgePopup();
+  }
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') hideKnowledgePopup();
+});
+
+/* ===== INIT ===== */
+buildCollection();
+buildWordCloud();
+updateSurveyCount();
+
+var resizeTimer;
+window.addEventListener('resize', function() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(buildWordCloud, 250);
+});
+</script>
+</body>
+</html>
