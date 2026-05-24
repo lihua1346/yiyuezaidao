@@ -987,8 +987,7 @@ function buildCollection() {
           </div>
         </div>
         <p>${inst.desc}</p>
-        <div class="listen-count">已有 <strong>${counts[inst.id] || 0}</strong> 人聆听过这件乐器</div>
-        <div class="classic-player" onclick="event.stopPropagation()">
+<div class="classic-player" onclick="event.stopPropagation()">
           <div class="classic-track">🎵《${inst.classicTrack}》</div>
           <div class="classic-controls">
             <button class="btn-classic-play" id="btnClassic-${inst.id}" onclick="event.stopPropagation();toggleClassicPlay('${inst.id}')"><span class="play-icon">▶</span><span class="pause-icon">⏸</span></button>
